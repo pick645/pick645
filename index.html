@@ -589,6 +589,16 @@
       opacity: 0.9;
     }
 
+    /* 제공 사진 갤러리 */
+    .ticket-photo-wrap { min-width:0; }
+    .ticket-photo-link { display:block; border-radius:16px; overflow:hidden; background:#0B0D11; border:1px solid var(--border-subtle); text-decoration:none; color:var(--gold-light); }
+    .ticket-photo-link img { width:100%; height:clamp(340px, 54vw, 580px); object-fit:contain; display:block; }
+    .ticket-photo-link span { display:block; text-align:center; padding:10px; font-size:13px; font-weight:700; }
+    .ticket-photo-link:focus-visible, .rank-tab:focus-visible, .round-btn:focus-visible { outline:2px solid var(--gold-light); outline-offset:3px; }
+    .ticket-photo-caption { margin-top:10px; color:var(--text-muted); font-size:12px; text-align:center; }
+    .ticket-note { font-size:12.5px; color:var(--text-muted); line-height:1.65; margin-top:14px; }
+    .ticket-note a { color:var(--gold-light); }
+    @media(max-width:480px) { .receipt-wrapper { padding:14px; gap:18px; } .rank-tab { padding:10px 12px; font-size:13px; } .ticket-photo-link img { height: min(480px, 110vw); } }
     /* 우측 컨트롤 */
     .case-side h3 {
       font-size: 26px;
@@ -780,8 +790,8 @@
 
   <div class="marquee-wrap">
     <div class="marquee-track">
-      ✦ 7년 누적 1등 28명 · 2등 54명 · 3등 227명 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; ✦ 매주 무료 로또 분석 10조합 안내 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; ✦ 카카오톡 상담 완료 시 구매지원금 5만 원 지급 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; ✦ 제1248회 · 제1251회 · 제1253회 1등 인증 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-      ✦ 7년 누적 1등 28명 · 2등 54명 · 3등 227명 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; ✦ 매주 무료 로또 분석 10조합 안내 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; ✦ 카카오톡 상담 완료 시 구매지원금 5만 원 지급 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; ✦ 제1248회 · 제1251회 · 제1253회 1등 인증 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+      ✦ 7년 누적 1등 28명 · 2등 54명 · 3등 227명 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; ✦ 매주 무료 로또 분석 10조합 안내 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; ✦ 카카오톡 상담 완료 시 구매지원금 5만 원 지급 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; ✦ 제1248회 · 제1251회 · 제1253회 1등 번호 일치 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+      ✦ 7년 누적 1등 28명 · 2등 54명 · 3등 227명 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; ✦ 매주 무료 로또 분석 10조합 안내 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; ✦ 카카오톡 상담 완료 시 구매지원금 5만 원 지급 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; ✦ 제1248회 · 제1251회 · 제1253회 1등 번호 일치 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
     </div>
   </div>
 
@@ -864,39 +874,30 @@
   <section style="padding-top: 12px;">
     <div class="container">
       <div class="section-head">
-        <div class="section-kicker">Winning Archive</div>
-        <h2 class="section-title">회차별 당첨 인증 티켓</h2>
-        <p class="section-sub">1등(1248·1251·1253회)과 2등(1249·1250·1252회) 실제 수동 조합 내역입니다.</p>
+        <div class="section-kicker">Ticket Archive</div>
+        <h2 class="section-title">회차별 복권 사진</h2>
+        <p class="section-sub">제공받은 복권 사진 6장과 공개 당첨번호 대조 결과입니다.</p>
       </div>
 
       <div class="rank-tabs">
-        <button class="rank-tab active" onclick="switchRank('first')">1등 당첨 사례 (3건)</button>
-        <button class="rank-tab" onclick="switchRank('second')">2등 당첨 사례 (3건)</button>
+        <button class="rank-tab active" onclick="switchRank('first')">1등 번호 일치 (3건)</button>
+        <button class="rank-tab" onclick="switchRank('second')">2등 번호 일치 (3건)</button>
       </div>
 
       <div class="receipt-wrapper">
-        <div class="paper-ticket">
-          <div class="ticket-top">
-            <div class="ticket-brand">Lotto<span>6/45</span></div>
-            <div class="ticket-round-badge" id="tRound">제1248회</div>
-          </div>
-          <div class="ticket-meta" id="tMeta">
-            발행일 : 2026/10/28 (수) 15:34:25<br />
-            추첨일 : 2026/10/31 (토)<br />
-            지급기한 : 2027/11/01
-          </div>
-          <div class="ticket-rows" id="tRows"></div>
-          <div class="ticket-total">
-            <span>합계 금액</span>
-            <span>₩5,000</span>
-          </div>
-          <div class="barcode"></div>
+        <div class="ticket-photo-wrap">
+          <a class="ticket-photo-link" id="tPhotoLink" href="tickets/1248.webp" target="_blank" rel="noopener noreferrer">
+            <img id="tPhoto" src="tickets/1248.webp" alt="제1248회 제공 복권 사진" decoding="async">
+            <span>사진 크게 보기 ↗</span>
+          </a>
+          <p class="ticket-photo-caption">복권 식별번호 및 QR·바코드는 비공개 처리했습니다.</p>
         </div>
 
         <div class="case-side">
-          <h3 id="sideTitle">1등 당첨 사례 · 제1248회</h3>
-          <p>아래 회차 버튼을 누르면 실제 발행된 수동 5조합 번호와 추첨일 정보를 바로 확인하실 수 있습니다.</p>
+          <h3 id="sideTitle">1등 번호 일치 · 제1248회</h3>
+          <p>회차 버튼을 누르면 해당 회차의 복권 사진을 확인할 수 있습니다.</p>
 
+          <p id="ticketMatch" style="color:var(--gold-light); margin-bottom:12px; font-weight:700;">C조합 · 1등 번호 일치</p>
           <div class="round-selector" id="roundSelector"></div>
 
           <div class="nav-btns">
@@ -907,6 +908,7 @@
           <a href="http://pf.kakao.com/_uhrxmX/chat" target="_blank" class="btn-kakao-main" style="width:100%; font-size:15.5px; padding:15px;">
             💬 이번 주 무료 10조합 받기
           </a>
+          <p class="ticket-note">등수는 사진의 조합과 공개 당첨번호를 대조한 결과입니다. 복권 실물의 진위, 당첨금 수령 여부 및 이 서비스와의 연관성은 독립적으로 확인되지 않았습니다. 번호 분석은 당첨을 보장하지 않습니다. <a href="https://www.dhlottery.co.kr/lt645/winNumber" target="_blank" rel="noopener noreferrer">공식 당첨번호 확인</a></p>
         </div>
       </div>
     </div>
@@ -978,91 +980,17 @@
 
   <script>
     const ticketData = {
-      first: {
-        label: "1등 당첨 사례",
-        items: [
-          {
-            round: "제1248회", short: "1248회",
-            meta: "발행일 : 2026/10/28 (수) 15:34:25<br />추첨일 : 2026/10/31 (토)<br />지급기한 : 2027/11/01",
-            rows: [
-              ["A 수동", [4, 11, 19, 25, 33, 43]],
-              ["B 수동", [7, 13, 21, 28, 35, 45]],
-              ["C 수동", [16, 18, 27, 36, 38, 42]],
-              ["D 수동", [5, 12, 23, 30, 37, 44]],
-              ["E 수동", [9, 15, 22, 29, 36, 41]]
-            ]
-          },
-          {
-            round: "제1251회", short: "1251회",
-            meta: "발행일 : 2026/11/18 (수) 13:58:22<br />추첨일 : 2026/11/21 (토)<br />지급기한 : 2027/11/22",
-            rows: [
-              ["A 수동", [4, 8, 16, 25, 32, 41]],
-              ["B 수동", [14, 18, 19, 29, 40, 45]],
-              ["C 수동", [9, 11, 24, 31, 37, 44]],
-              ["D 수동", [2, 13, 20, 28, 34, 42]],
-              ["E 수동", [1, 14, 18, 19, 29, 40]]
-            ]
-          },
-          {
-            round: "제1253회", short: "1253회",
-            meta: "발행일 : 2026/12/03 (목) 08:44:19<br />추첨일 : 2026/12/05 (토)<br />지급기한 : 2027/12/06",
-            rows: [
-              ["A 수동", [6, 12, 16, 20, 32, 41]],
-              ["B 수동", [9, 11, 12, 21, 33, 43]],
-              ["C 수동", [11, 17, 21, 36, 38, 44]],
-              ["D 수동", [2, 26, 28, 40, 41, 43]],
-              ["E 수동", [1, 7, 8, 21, 22, 35]]
-            ]
-          }
-        ]
-      },
-      second: {
-        label: "2등 당첨 사례",
-        items: [
-          {
-            round: "제1249회", short: "1249회",
-            meta: "발행일 : 2026/11/04 (수) 17:11:30<br />추첨일 : 2026/11/07 (토)<br />지급기한 : 2027/11/08",
-            rows: [
-              ["A 수동", [13, 19, 27, 38, 44, 45]],
-              ["B 수동", [4, 5, 8, 11, 33, 35]],
-              ["C 수동", [3, 12, 20, 29, 32, 41]],
-              ["D 수동", [4, 9, 17, 27, 31, 36]],
-              ["E 수동", [2, 11, 14, 16, 34, 35]]
-            ]
-          },
-          {
-            round: "제1250회", short: "1250회",
-            meta: "발행일 : 2026/11/11 (수) 10:53:01<br />추첨일 : 2026/11/14 (토)<br />지급기한 : 2027/11/15",
-            rows: [
-              ["A 수동", [3, 10, 13, 15, 17, 36]],
-              ["B 수동", [3, 15, 26, 30, 31, 38]],
-              ["C 수동", [3, 10, 13, 17, 39, 42]],
-              ["D 수동", [1, 5, 8, 18, 23, 28]],
-              ["E 수동", [21, 24, 26, 30, 38, 42]]
-            ]
-          },
-          {
-            round: "제1252회", short: "1252회",
-            meta: "발행일 : 2026/11/25 (수) 12:25:27<br />추첨일 : 2026/11/28 (토)<br />지급기한 : 2027/11/29",
-            rows: [
-              ["A 수동", [9, 19, 23, 28, 33, 43]],
-              ["B 수동", [2, 11, 16, 25, 34, 41]],
-              ["C 수동", [7, 13, 21, 30, 36, 45]],
-              ["D 수동", [5, 12, 18, 26, 32, 39]],
-              ["E 수동", [3, 15, 22, 29, 37, 42]]
-            ]
-          }
-        ]
-      }
+      first: {label:"1등 번호 일치", items:[
+        {round:"제1248회",short:"1248회",file:"1248.webp",match:"C조합 · 1등 번호 일치"},
+        {round:"제1251회",short:"1251회",file:"1251.webp",match:"B조합 · 1등 번호 일치"},
+        {round:"제1253회",short:"1253회",file:"1253.webp",match:"A조합 · 1등 번호 일치"}
+      ]},
+      second: {label:"2등 번호 일치", items:[
+        {round:"제1249회",short:"1249회",file:"1249.webp",match:"E조합 · 2등 번호 일치"},
+        {round:"제1250회",short:"1250회",file:"1250.webp",match:"D조합 · 2등 번호 일치"},
+        {round:"제1252회",short:"1252회",file:"1252.webp",match:"A조합 · 2등 번호 일치"}
+      ]}
     };
-
-    function getBallColor(n) {
-      if (n <= 10) return "b-yellow";
-      if (n <= 20) return "b-blue";
-      if (n <= 30) return "b-red";
-      if (n <= 40) return "b-gray";
-      return "b-green";
-    }
 
     let currentRank = 'first';
     let currentIndex = 0;
@@ -1085,19 +1013,13 @@
     function renderTicket() {
       const group = ticketData[currentRank];
       const item = group.items[currentIndex];
-      document.getElementById('tRound').textContent = item.round;
-      document.getElementById('tMeta').innerHTML = item.meta;
-      document.getElementById('sideTitle').textContent = `${group.label} · ${item.round}`;
-
-      const rowsEl = document.getElementById('tRows');
-      rowsEl.innerHTML = item.rows.map(r => `
-        <div class="t-row">
-          <div class="t-label">${r[0]}</div>
-          <div class="t-balls">
-            ${r[1].map(num => `<span class="mini-ball ${getBallColor(num)}">${String(num).padStart(2, '0')}</span>`).join('')}
-          </div>
-        </div>
-      `).join('');
+      const photoPath = 'tickets/' + item.file;
+      const photo = document.getElementById('tPhoto');
+      photo.src = photoPath;
+      photo.alt = item.round + ' 제공 복권 사진';
+      document.getElementById('tPhotoLink').href = photoPath;
+      document.getElementById('sideTitle').textContent = group.label + ' · ' + item.round;
+      document.getElementById('ticketMatch').textContent = item.match;
 
       const sel = document.getElementById('roundSelector');
       sel.innerHTML = group.items.map((it, idx) => `
