@@ -886,11 +886,11 @@
 
       <div class="receipt-wrapper">
         <div class="ticket-photo-wrap">
-          <a class="ticket-photo-link" id="tPhotoLink" href="tickets/1248.webp?v=2" target="_blank" rel="noopener noreferrer">
-            <img id="tPhoto" src="tickets/1248.webp?v=2" alt="제1248회 제공 복권 사진" decoding="async">
+          <a class="ticket-photo-link" id="tPhotoLink" href="tickets/1248.webp?v=3" target="_blank" rel="noopener noreferrer">
+            <img id="tPhoto" src="tickets/1248.webp?v=3" alt="제1248회 제공 복권 사진" decoding="async">
             <span>사진 크게 보기 ↗</span>
           </a>
-          <p class="ticket-photo-caption">‘유현아 담당자’ 워터마크를 적용했으며, 복권 식별정보는 보호 처리했습니다.</p>
+
         </div>
 
         <div class="case-side">
@@ -1013,7 +1013,7 @@
     function renderTicket() {
       const group = ticketData[currentRank];
       const item = group.items[currentIndex];
-      const photoPath = 'tickets/' + item.file + '?v=2';
+      const photoPath = 'tickets/' + item.file + '?v=3';
       const photo = document.getElementById('tPhoto');
       photo.src = photoPath;
       photo.alt = item.round + ' 제공 복권 사진';
